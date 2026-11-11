@@ -1,0 +1,17 @@
+#Build artifacts
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+#IDE
+.vs/
+.vscode/
+.idea/
+*.sln
+
+#Misc
+*.tmp
+*.diff
+*.patch
