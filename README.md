@@ -38,7 +38,8 @@
 * `GET /` — Root server status
 * `GET /health` — Service health check
 * `POST /register` — Register a new player account
-* `POST /login` — Authenticate an existing player
+* `POST /login` — Authenticate an existing player and claim active session
+* `POST /logout` — Release an active player session
 
 ---
 
@@ -56,15 +57,17 @@
 1. **Start the Authentication Server:**
    Navigate to the backend folder and start the FastAPI server (this automatically initializes `HiddenNexus.db` on startup):
    ```bash
-   uvicorn main:app --host 0.0.0.0 --port 8000
+   python -m uvicorn main:app --host 0.0.0.0 --port 8000
    ```
-2. **Generate Visual Studio Project Files & Open in UE5:**
+2. **Configure the Host IP (If Needed):**
+   * By default, `UAuthSubsystem` connects to `http://192.168.56.1:8000`.
+   * If your Host PC uses a different LAN IP address, update `AuthServerURL` in `AuthSubsystem.cpp` or call `SetAuthServerURL()` in Blueprints before logging in.
+3. **Generate Visual Studio Project Files & Open in UE5:**
    * Right-click the `HiddenNexus.uproject` file in the project folder and select **Generate Visual Studio project files** (if opening for the first time).
    * Double-click `HiddenNexus.uproject` to launch the project in **Unreal Engine 5.8** (click **Yes** if prompted to rebuild missing modules).
-3. **Play a Multiplayer Match in Editor (PIE) or LAN:**
+4. **Play a Multiplayer Match in Editor (PIE) or LAN:**
    * **Single-PC Testing:** Set the Play-In-Editor (PIE) **Number of Players** to `2` and **Net Mode** to **Play As Listen Server**, then press **Play**.
-   * **Two-PC LAN Testing:** Open the `.uproject` on both PCs on the same LAN, press **Play**, register/sign in, and have Player 1 **Host Match** while Player 2 selects **Join Match**.
-
+   * **Two-PC LAN Testing:** Open the `.uproject` on both PCs on the same LAN, press **Play**, register/sign in (or use Guest mode), and have Player 1 **Host Match** while Player 2 selects **Join Match**.
 ---
 
 ## Author & Academic Credits
