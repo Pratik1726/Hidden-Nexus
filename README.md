@@ -3,6 +3,7 @@
 **Hidden Nexus** is a computer-science-inspired 1v1 multiplayer arena combat game built with **Unreal Engine 5**, **Python (FastAPI)**, and **SQLite**. Players battle over a Local Area Network (LAN) using combat abilities themed around computer science concepts—including a real-time **Binary Search Tree (BST) puzzle** lock mechanic.
 
 ---
+<img width="573" height="297" alt="Screenshot 2026-12-27 223305" src="https://github.com/user-attachments/assets/71e8ce10-47e1-43ce-984d-fdd5b4ee0f2c" />
 
 ## Key Features
 
