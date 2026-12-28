@@ -3,16 +3,28 @@
 **Hidden Nexus** is a computer-science-inspired 1v1 multiplayer arena combat game built with **Unreal Engine 5**, **Python (FastAPI)**, and **SQLite**. Players battle over a Local Area Network (LAN) using combat abilities themed around computer science concepts—including a real-time **Binary Search Tree (BST) puzzle** lock mechanic.
 
 ---
+
+## Gameplay
+
 <img width="573" height="297" alt="Screenshot 2026-12-27 223305" src="https://github.com/user-attachments/assets/71e8ce10-47e1-43ce-984d-fdd5b4ee0f2c" />
 
-## Download : 
- [Hidden Nexus v1.0](https://github.com/Pratik1726/Hidden-Nexus/releases/tag/v1.0.0)
+## Download (Windows)
 
+[Hidden Nexus v1.0.0](https://github.com/Pratik1726/Hidden-Nexus/releases/tag/v1.0.0)
+
+### How to Play
+1. Download the Windows zip and extract the whole folder.
+2. Run the game. Allow it through Windows Firewall if asked.
+3. For a match, use two PCs on the same local network.
+4. Start matchmaking on the first PC and wait until it enters the arena (about 15 seconds), then start it on the second.
+
+---
 
 ## Key Features
 
 * **1v1 LAN Multiplayer (Listen Server):** One player hosts the match and acts as the authoritative server while the second player joins over the same local network.
-* **Authentication System:** Local user registration and login powered by a Python FastAPI backend and SQLite database using salted `PBKDF2-HMAC-SHA256` password hashing.
+* **Automatic LAN Matchmaking:** The game searches for a LAN session and hosts one itself if none is found.
+* **Authentication System (in source, not used in the v1.0.0 build):** Local user registration and login powered by a Python FastAPI backend and SQLite database using salted `PBKDF2-HMAC-SHA256` password hashing.
 * **Combat & Survivability:** Close-range melee combat paired with a dual-bar **Health Point (200 HP)** and **Defense Point (150 DP)** system.
 * **CS-Themed Abilities:**
   * **Binary Chain (Alpha):** Fires a chain projectile to stun, pull, spin, or grapple targets.
@@ -36,8 +48,8 @@
 
 ## Architecture Overview
 
-1. **Authentication Flow:** Unreal Engine UI sends HTTP requests (`POST /register`, `POST /login`) to the FastAPI server, which validates credentials against the local SQLite database.
-2. **Matchmaking & Gameplay:** Once authenticated, players create or join a LAN session. The Host acts as the authoritative Listen Server to synchronize movement, combat, cooldowns, and puzzle states.
+1. **Matchmaking & Gameplay:** The game searches for a LAN session every 5 seconds. If none is found within 15 seconds, it creates one and becomes the authoritative Listen Server, synchronizing movement, combat, cooldowns, and puzzle states.
+2. **Authentication (source only):** `UAuthSubsystem` sends HTTP requests (`POST /register`, `POST /login`) to the FastAPI server, which validates credentials against the local SQLite database.
 
 ### API Endpoints
 * `GET /` — Root server status
@@ -59,25 +71,27 @@
 * **Network:** Both players connected to the same Local Area Network (LAN)
 
 ### Running the Project from Source
-1. **Start the Authentication Server:**
-   Navigate to the backend folder and start the FastAPI server (this automatically initializes `HiddenNexus.db` on startup):
+1. **Open the project:** Right-click the `.uproject` file, select **Generate Visual Studio project files** (first time only), then open it in **Unreal Engine 5.8**. Click **Yes** if prompted to rebuild missing modules.
+2. **Test on a single PC:** In the Play settings, set **Number of Players** to `2` and **Net Mode** to **Play Standalone**, press **Play**, and start matchmaking in one window first, then the other.
+3. **Authentication server (optional):** From the backend folder, run:
    ```bash
    python -m uvicorn main:app --host 0.0.0.0 --port 8000
    ```
-2. **Configure the Host IP (If Needed):**
-   * By default, `UAuthSubsystem` connects to `http://192.168.56.1:8000`.
-   * If your Host PC uses a different LAN IP address, update `AuthServerURL` in `AuthSubsystem.cpp` or call `SetAuthServerURL()` in Blueprints before logging in.
-3. **Generate Visual Studio Project Files & Open in UE5:**
-   * Right-click the `HiddenNexus.uproject` file in the project folder and select **Generate Visual Studio project files** (if opening for the first time).
-   * Double-click `HiddenNexus.uproject` to launch the project in **Unreal Engine 5.8** (click **Yes** if prompted to rebuild missing modules).
-4. **Play a Multiplayer Match in Editor (PIE) or LAN:**
-   * **Single-PC Testing:** Set the Play-In-Editor (PIE) **Number of Players** to `2` and **Net Mode** to **Play As Listen Server**, then press **Play**.
-   * **Two-PC LAN Testing:** Open the `.uproject` on both PCs on the same LAN, press **Play**, register/sign in (or use Guest mode), and have Player 1 **Host Match** while Player 2 selects **Join Match**.
+   This creates `HiddenNexus.db` on startup. Set `AuthServerURL` in `AuthSubsystem.cpp` (or call `SetAuthServerURL()`) to `http://<server-PC-local-IP>:8000`.
+
+---
+
+## Known Limitations
+* Matchmaking has been tested with two game instances on one PC; separate-PC setups may need firewall or router changes.
+* If both players start matchmaking at the same time, both may become hosts.
+* Android is experimental: it runs, but cannot yet join a PC and has no touch controls.
+* The v1.0.0 build does not include the login screen.
+
 ---
 
 ## Author & Academic Credits
 
-* **Developer:** Pratik Bablu Pandit (Seat No: `510515529`)
+* **Developer:** Pratik Bablu Pandit
 * **Project Guide:** Prof. Sanskar Sharma
 * **Program:** B.Sc. Computer Science (Semester V) — University of Mumbai (2026–2027)
 * **Institution:** Kapol Vidyanidhi College of Hotel Management, Kandivali (W), Mumbai
