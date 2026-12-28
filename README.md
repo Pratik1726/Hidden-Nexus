@@ -5,6 +5,10 @@
 ---
 <img width="573" height="297" alt="Screenshot 2026-12-27 223305" src="https://github.com/user-attachments/assets/71e8ce10-47e1-43ce-984d-fdd5b4ee0f2c" />
 
+## Download : 
+ [Hidden Nexus v1.0](https://github.com/Pratik1726/Hidden-Nexus/releases/tag/v1.0.0)
+
+
 ## Key Features
 
 * **1v1 LAN Multiplayer (Listen Server):** One player hosts the match and acts as the authoritative server while the second player joins over the same local network.
