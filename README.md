@@ -88,10 +88,3 @@
 * The v1.0.0 build does not include the login screen.
 
 ---
-
-## Author & Academic Credits
-
-* **Developer:** Pratik Bablu Pandit
-* **Project Guide:** Prof. Sanskar Sharma
-* **Program:** B.Sc. Computer Science (Semester V) — University of Mumbai (2026–2027)
-* **Institution:** Kapol Vidyanidhi College of Hotel Management, Kandivali (W), Mumbai
